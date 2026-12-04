@@ -110,7 +110,7 @@ The first pad found takes control at startup and keeps it while it is in use. On
 
 ## Pandorical
 
-Optional. With Pandorical installed (15.0.0 or later), the pad also steps through Pandorical's screens, the d-pad reaches its action menus and keybind slots, and the settings appear on Couch Controls' page in its mod menu.
+Optional. With Pandorical installed (any version this mod's manifest accepts), the pad also steps through Pandorical's screens, the d-pad reaches its action menus and keybind slots, and the settings appear on Couch Controls' page in its mod menu.
 
 ## Installing
 
