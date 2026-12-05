@@ -4,9 +4,9 @@ import justfatlard.couch_controls.input.ControlNames;
 import justfatlard.couch_controls.input.Gamepad;
 import justfatlard.couch_controls.input.PadBinds;
 import justfatlard.couch_controls.play.WorldControls;
-import justfatlard.couch_controls.ui.HintLink;
 import justfatlard.couch_controls.ui.Navigator;
 import justfatlard.couch_controls.ui.PadRebind;
+import justfatlard.couch_controls.ui.PandoricalHints;
 import justfatlard.couch_controls.ui.ScreenKeyboard;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.Mth;
@@ -41,7 +41,7 @@ public final class Driver {
 	/** A key or a mouse button went down: the hands are off the pad. */
 	public static void keysInHand() {
 		padInHand = false;
-		HintLink.keyboard();
+		PandoricalHints.keyboard();
 		ScreenKeyboard.close();
 	}
 
@@ -74,7 +74,7 @@ public final class Driver {
 			if (wasConnected) {
 				WorldControls.release();
 				Navigator.reset();
-				HintLink.keyboard();
+				PandoricalHints.keyboard();
 				names = null;
 				wasConnected = false;
 			}
@@ -95,7 +95,7 @@ public final class Driver {
 		// is (see HintInputMixin). The names go with the pad, so a new one gets its own.
 		if (GAMEPAD.used()) {
 			padInHand = true;
-			HintLink.controller(controlNames());
+			PandoricalHints.controller(controlNames());
 		}
 
 		if (client.gui.screen() == null) {

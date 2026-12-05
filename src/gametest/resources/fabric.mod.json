@@ -3,12 +3,13 @@
 	"id": "couch-controls-gametest",
 	"version": "1.0.0",
 	"name": "Couch Controls smoke test",
-	"description": "Loads the mod, joins a world, and fails if anything on the way threw.",
+	"description": "Loads the mod, joins a world, and checks that only its Pandorical classes name Pandorical.",
 	"license": "MIT",
 	"environment": "*",
 	"entrypoints": {
 		"fabric-client-gametest": [
-			"justfatlard.couch_controls.gametest.SmokeTest"
+			"justfatlard.couch_controls.gametest.SmokeTest",
+			"justfatlard.couch_controls.gametest.PandoricalStaysBehindGuards"
 		]
 	},
 	"depends": {

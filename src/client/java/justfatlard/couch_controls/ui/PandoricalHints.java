@@ -10,8 +10,8 @@ import justfatlard.pandorical.client.hint.InputHints;
  * <p>Only when the installed Pandorical has {@code InputHints}: loaded says nothing about which
  * version is loaded, and calling into an older one throws out of the frame. Checked once.
  */
-public final class HintLink {
-	private HintLink() {}
+public final class PandoricalHints {
+	private PandoricalHints() {}
 
 	private static final boolean LINKED = CouchControls.PANDORICAL_LOADED && linked();
 
