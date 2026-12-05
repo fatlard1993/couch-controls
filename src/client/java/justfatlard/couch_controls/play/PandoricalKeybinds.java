@@ -24,6 +24,17 @@ public final class PandoricalKeybinds {
 		SDLGamepad.SDL_GAMEPAD_BUTTON_DPAD_RIGHT
 	};
 
+	/** The pool slot Pandorical's notice tray holds by contract. */
+	private static final int NOTICES_SLOT = 2;
+
+	/**
+	 * The notice tray's key: pool slot 2, pre-bound to N precisely so it stops moving, which is
+	 * also what makes its d-pad button fixed. Null if the slot has no mapping.
+	 */
+	public static KeyMapping notices() {
+		return KeybindManager.poolMapping(NOTICES_SLOT);
+	}
+
 	public static void defaults(Map<String, Integer> into) {
 		// Up goes to the action menus rather than to a fourth pooled slot. One button that opens
 		// every menu a server offers is worth more than one more key nobody has bound, and it is
