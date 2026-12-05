@@ -5,8 +5,10 @@ import net.fabricmc.loader.api.FabricLoader;
 import java.io.IOException;
 import java.io.Reader;
 import java.io.Writer;
+import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.Properties;
@@ -120,8 +122,16 @@ public final class CouchSettings {
 		for (Number number : Number.values()) ranges.append(' ').append(number.key).append(' ').append(number.min).append('-').append(number.max);
 		try {
 			Files.createDirectories(FILE.getParent());
-			try (Writer writer = Files.newBufferedWriter(FILE)) {
+			// Written beside the real file and moved over it whole: opening the real file to write
+			// empties it first, and a game stopped mid-write leaves a torn file read back as defaults.
+			Path tmp = FILE.resolveSibling(FILE.getFileName() + ".tmp");
+			try (Writer writer = Files.newBufferedWriter(tmp)) {
 				out.store(writer, ranges.toString());
+			}
+			try {
+				Files.move(tmp, FILE, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+			} catch (AtomicMoveNotSupportedException e) {
+				Files.move(tmp, FILE, StandardCopyOption.REPLACE_EXISTING);
 			}
 		} catch (IOException e) {
 			CouchControls.LOGGER.warn("Could not write {}: {}", FILE, e.toString());

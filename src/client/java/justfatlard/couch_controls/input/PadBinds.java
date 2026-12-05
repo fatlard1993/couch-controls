@@ -8,8 +8,10 @@ import net.minecraft.client.Options;
 import org.lwjgl.sdl.SDLGamepad;
 
 import java.io.IOException;
+import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -120,7 +122,15 @@ public final class PadBinds {
 		new TreeMap<>(changed).forEach((mapping, slot) -> lines.add(mapping + "=" + fileName(slot)));
 		try {
 			Files.createDirectories(FILE.getParent());
-			Files.write(FILE, lines);
+			// Written beside the real file and moved over it whole: opening the real file to write
+			// empties it first, and a game stopped mid-write leaves a torn file read back as defaults.
+			Path tmp = FILE.resolveSibling(FILE.getFileName() + ".tmp");
+			Files.write(tmp, lines);
+			try {
+				Files.move(tmp, FILE, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+			} catch (AtomicMoveNotSupportedException e) {
+				Files.move(tmp, FILE, StandardCopyOption.REPLACE_EXISTING);
+			}
 		} catch (IOException e) {
 			CouchControls.LOGGER.warn("Could not write {}: {}", FILE, e.toString());
 		}
