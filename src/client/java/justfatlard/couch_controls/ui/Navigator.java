@@ -129,8 +129,12 @@ public final class Navigator {
 
 	/** Take the cursor from wherever the mouse went, if it moved since the pad last placed the pointer. */
 	private static void follow(Minecraft client, boolean always) {
-		double mouseX = client.mouseHandler.xpos();
-		double mouseY = client.mouseHandler.ypos();
+		// The raw window position is private now: undo the GUI scaling the handler applies
+		Window window = client.getWindow();
+		if (window.getScreenWidth() == 0 || window.getScreenHeight() == 0
+			|| window.getGuiScaledWidth() == 0 || window.getGuiScaledHeight() == 0) return;
+		double mouseX = client.mouseHandler.getScaledXPos(window) * window.getScreenWidth() / window.getGuiScaledWidth();
+		double mouseY = client.mouseHandler.getScaledYPos(window) * window.getScreenHeight() / window.getGuiScaledHeight();
 		if (!always) {
 			if (framesSinceWarp < WARP_SETTLE_FRAMES) {
 				framesSinceWarp++;
@@ -142,8 +146,6 @@ public final class Navigator {
 			if (Math.abs(mouseX - warpedX) <= MOUSE_MOVED_PIXELS && Math.abs(mouseY - warpedY) <= MOUSE_MOVED_PIXELS) return;
 		}
 
-		Window window = client.getWindow();
-		if (window.getScreenWidth() == 0 || window.getScreenHeight() == 0) return;
 		cursorX = mouseX * window.getGuiScaledWidth() / window.getScreenWidth();
 		cursorY = mouseY * window.getGuiScaledHeight() / window.getScreenHeight();
 		warpedX = mouseX;
@@ -294,8 +296,8 @@ public final class Navigator {
 
 	private static boolean onItem(Screen screen) {
 		if (!(screen instanceof AbstractContainerScreen<?> container)) return false;
-		var slot = ((justfatlard.couch_controls.mixin.AbstractContainerScreenAccessor) container).couch_controls$getHoveredSlot();
-		return slot != null && slot.hasItem();
+		var widget = ((justfatlard.couch_controls.mixin.AbstractContainerScreenAccessor) container).couch_controls$getHoveredSlot();
+		return widget != null && widget.slot().hasItem();
 	}
 
 	private static final boolean NAVIGATION_SCROLL =

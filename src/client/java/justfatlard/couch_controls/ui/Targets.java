@@ -61,7 +61,7 @@ public final class Targets {
 
 	private static void collectWidgets(Screen screen, List<NavTarget> into) {
 		for (GuiEventListener child : screen.children()) {
-			if (child instanceof AbstractWidget widget && widget.visible && widget.isActive()) {
+			if (child instanceof AbstractWidget widget && widget.isVisible() && widget.isActive()) {
 				if (child instanceof AbstractSelectionList<?> list && collectRows(list, into)) continue;
 				into.add(NavTarget.ofBounds(widget.getX(), widget.getY(), widget.getWidth(), widget.getHeight()));
 			}
@@ -83,7 +83,7 @@ public final class Targets {
 			if (place.getY() < list.getY() || place.getY() + place.getHeight() > list.getBottom()) continue;
 
 			for (GuiEventListener child : container.children()) {
-				if (child instanceof AbstractWidget widget && widget.visible && widget.isActive()
+				if (child instanceof AbstractWidget widget && widget.isVisible() && widget.isActive()
 						&& !(widget instanceof AbstractSliderButton)) {
 					into.add(NavTarget.ofBounds(widget.getX(), widget.getY(), widget.getWidth(), widget.getHeight()));
 					found = true;

@@ -64,10 +64,10 @@ public abstract class KeyEntryMixin {
 	}
 
 	@Inject(method = "extractContent", at = @At("TAIL"))
-	private void couch_controls$extractPadButton(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a, CallbackInfo ci) {
+	private void couch_controls$extractPadButton(GuiGraphicsExtractor graphics, boolean hovered, CallbackInfo ci) {
 		couch_controls$updatePadMessage();
 		couch_controls$padButton.setPosition(resetButton.getX() - GAP - PAD_BUTTON_WIDTH, resetButton.getY());
-		couch_controls$padButton.extractRenderState(graphics, mouseX, mouseY, a);
+		couch_controls$padButton.extractRenderState(graphics);
 	}
 
 	@Inject(method = "children", at = @At("RETURN"), cancellable = true)

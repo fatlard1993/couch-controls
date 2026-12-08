@@ -206,7 +206,7 @@ public final class ScreenKeyboard {
 	 * editing keys are read by. A press with no keycode deletes nothing and moves nowhere.
 	 */
 	private static void key(Screen screen, int scancode, int keycode) {
-		screen.keyPressed(new KeyEvent(scancode, keycode, 0));
+		screen.keyPressed(new KeyEvent(scancode, keycode, 0, false));
 	}
 
 	private static void turnPage() {
@@ -283,12 +283,12 @@ public final class ScreenKeyboard {
 
 	private static boolean overWidget(Screen screen, double x, double y) {
 		for (GuiEventListener child : screen.children()) {
-			if (child instanceof AbstractWidget widget && widget.visible && widget.isMouseOver(x, y)) return true;
+			if (child instanceof AbstractWidget widget && widget.isVisible() && widget.isMouseOver(x, y)) return true;
 		}
 		return false;
 	}
 
-	private static void draw(Screen screen, GuiGraphicsExtractor graphics, int mouseX, int mouseY, float tickDelta) {
+	private static void draw(Screen screen, GuiGraphicsExtractor graphics) {
 		if (screen != on) return;
 		Font font = Minecraft.getInstance().font;
 

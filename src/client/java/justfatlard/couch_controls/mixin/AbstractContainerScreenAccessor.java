@@ -3,6 +3,7 @@ package justfatlard.couch_controls.mixin;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
+import org.spongepowered.asm.mixin.gen.Invoker;
 
 @Mixin(AbstractContainerScreen.class)
 public interface AbstractContainerScreenAccessor {
@@ -12,6 +13,6 @@ public interface AbstractContainerScreenAccessor {
 	@Accessor("topPos")
 	int couch_controls$getTopPos();
 
-	@Accessor("hoveredSlot")
-	net.minecraft.world.inventory.Slot couch_controls$getHoveredSlot();
+	@Invoker("getHoveredSlot")
+	net.minecraft.client.gui.components.inventory.SlotWidget couch_controls$getHoveredSlot();
 }

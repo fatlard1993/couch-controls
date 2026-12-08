@@ -9,7 +9,6 @@ import justfatlard.couch_controls.ui.PadRebind;
 import justfatlard.couch_controls.ui.PandoricalHints;
 import justfatlard.couch_controls.ui.ScreenKeyboard;
 import net.minecraft.client.Minecraft;
-import net.minecraft.util.Mth;
 
 /** Reads the pad once per frame and hands it to the world or the open screen. */
 public final class Driver {
@@ -65,7 +64,7 @@ public final class Driver {
 
 	public static void onFrame(Minecraft client) {
 		long now = System.nanoTime() / 1_000_000L;
-		float frameSeconds = lastFrameMs == 0L ? 0f : Mth.clamp((now - lastFrameMs) / 1000f, 0f, MAX_FRAME_SECONDS);
+		float frameSeconds = lastFrameMs == 0L ? 0f : Math.clamp((now - lastFrameMs) / 1000f, 0f, MAX_FRAME_SECONDS);
 		lastFrameMs = now;
 
 		GAMEPAD.poll(now);

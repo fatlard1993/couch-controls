@@ -3,7 +3,6 @@ package justfatlard.couch_controls.mixin;
 import justfatlard.couch_controls.input.PadBinds;
 import justfatlard.couch_controls.ui.PadRebind;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.options.controls.KeyBindsScreen;
 import net.minecraft.client.input.KeyEvent;
@@ -39,8 +38,12 @@ public abstract class KeyBindsScreenMixin {
 		PadBinds.resetAll();
 	}
 
-	@Inject(method = "extractRenderState", at = @At("TAIL"))
-	private void couch_controls$padCanReset(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
-		if (!resetButton.active && PadBinds.anyChanged(Minecraft.getInstance().options)) resetButton.active = true;
+	/**
+	 * Reset all is live while any pad binding is off its default, too. Vanilla decides in
+	 * {@code updateResetAllButton}; a pad binding changes through {@code refreshKeybindLabels}.
+	 */
+	@Inject(method = {"updateResetAllButton", "refreshKeybindLabels"}, at = @At("TAIL"))
+	private void couch_controls$padCanReset(CallbackInfo ci) {
+		if (resetButton != null && !resetButton.active && PadBinds.anyChanged(Minecraft.getInstance().options)) resetButton.active = true;
 	}
 }
