@@ -271,13 +271,18 @@ public final class ScreenKeyboard {
 		return screen instanceof AbstractSignEditScreen || focusedText(screen) != null;
 	}
 
-	/** The focused text box, or null. Focus nests: a list's row holds the box, not the screen. */
-	private static GuiEventListener focusedText(Screen screen) {
+	/**
+	 * The focused text box that takes typing, or null. Focus nests: a list's row holds the box, not
+	 * the screen. Since 26.4 a box reached by the arrow keys is focused without being in edit mode
+	 * until Enter, and types nothing, so focus alone is not enough: the keyboard opened over such a
+	 * box and typed into nothing.
+	 */
+	public static GuiEventListener focusedText(Screen screen) {
 		GuiEventListener focused = screen.getFocused();
 		while (focused instanceof ContainerEventHandler container && container.getFocused() != null) {
 			focused = container.getFocused();
 		}
-		if (focused instanceof EditBox box) return box.canConsumeInput() ? box : null;
+		if (focused instanceof EditBox box) return box.capturesInput() ? box : null;
 		return focused instanceof MultiLineEditBox ? focused : null;
 	}
 

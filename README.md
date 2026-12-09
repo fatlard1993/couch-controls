@@ -75,7 +75,7 @@ Clicking into a text box with the pad (A on chat's input, an anvil's name, a boo
 | Start | Enter (sends chat; next line on a sign) |
 | East (B) | Close the keyboard, leaving the screen open |
 
-`?123` swaps in numbers and symbols. The keys go to the screen exactly as a keyboard's do, so what the text box accepts is up to the text box. Touching the real keyboard or mouse closes it.
+A text box reached with the keyboard's arrow keys takes no typing until Enter is pressed on it, so the on-screen keyboard does not open over one, and closes if the arrows move focus to one; A on the box opens it as usual. `?123` swaps in numbers and symbols. The keys go to the screen exactly as a keyboard's do, so what the text box accepts is up to the text box. Touching the real keyboard or mouse closes it.
 
 ## Rumble
 
