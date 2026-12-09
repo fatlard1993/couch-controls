@@ -50,6 +50,8 @@ The world layout above is the default. **Options > Controls > Key Binds** has a 
 
 Click a row's controller button (with A, or the mouse) and press the control you want. **Start clears it**, the way Escape clears a key, and a click or a key press stops waiting without changing anything. Reset puts the row back to its defaults, pad and keyboard both, and Reset Keys does the same for every row. A control on two actions is marked the way a keyboard clash is, and both fire.
 
+*Repeat Recipe/Trade* (R on the keyboard) works from the pad too, in a crafting, furnace or villager screen: give it a control in the controller column, and hold the Sneak control with it for the shift form, a full stack. It has no pad control until given one.
+
 Hotbar stepping appears as two rows of its own under Inventory, *Previous Hotbar Slot* and *Next Hotbar Slot*, unbound on the keyboard until given a key.
 
 Some rows show `-`: screenshot, fullscreen, friends and the debug keys are read straight off the keyboard event, so no pad control can reach them.

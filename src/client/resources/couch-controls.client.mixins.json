@@ -16,7 +16,9 @@
 		"KeyEntryMixin",
 		"ExplosionRumbleMixin",
 		"FishingHookAccessor",
-		"GameModeRumbleMixin"
+		"GameModeRumbleMixin",
+		"MerchantScreenInvoker",
+		"RecipeBookScreenInvoker"
 	],
 	"injectors": {
 		"defaultRequire": 1

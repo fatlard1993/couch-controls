@@ -8,12 +8,19 @@ import justfatlard.couch_controls.Driver;
 import justfatlard.couch_controls.input.Binds;
 import justfatlard.couch_controls.input.Gamepad;
 import justfatlard.couch_controls.input.PadBinds;
+import justfatlard.couch_controls.mixin.MerchantScreenInvoker;
+import justfatlard.couch_controls.mixin.RecipeBookScreenInvoker;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.gui.screens.inventory.MerchantScreen;
+import net.minecraft.client.gui.screens.options.controls.KeyBindsScreen;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.MouseButtonInfo;
 import org.lwjgl.sdl.SDLMouse;
@@ -121,7 +128,12 @@ public final class Navigator {
 		if (moved) steeredOn = screen;
 		letGo(pad, screen);
 		if (grace > 0f) grace -= frameSeconds;
-		else press(pad, screen);
+		else {
+			press(pad, screen);
+			if (pad.justPressed(PadBinds.slotOf(client.options.keyRepeatRecipeOrTrade))) {
+				repeatRecipeOrTrade(client, screen, pad.isDown(PadBinds.slotOf(client.options.keyShift)));
+			}
+		}
 
 		if (moved) warp(client);
 		moved = false;
@@ -282,6 +294,30 @@ public final class Navigator {
 		// in BundleMouseActions.onMouseScrolled.
 		if (pad.justPressed(Binds.SCROLL_UP)) scroll(screen, 1.0);
 		if (pad.justPressed(Binds.SCROLL_DOWN)) scroll(screen, -1.0);
+	}
+
+	/**
+	 * Repeat Recipe/Trade, from the pad. Vanilla reads that key only off the screen's own key or
+	 * mouse event, never through {@code isDown} or {@code consumeClick}, so it is handed to the
+	 * screen as the event its keyboard binding would have sent: whatever else listens for the key
+	 * (a mod's own recipe screen) hears it too. With the keyboard key unbound there is no event to
+	 * send, and the two vanilla screens are asked directly. The sneak button held makes it the
+	 * shift form, a full stack.
+	 */
+	public static void repeatRecipeOrTrade(Minecraft client, Screen screen, boolean shift) {
+		// A key binds screen would take the event as the new key for whatever row is selected
+		if (screen instanceof KeyBindsScreen || screen.isInputCaptured()) return;
+		int modifiers = shift ? SHIFT_MODIFIER : 0;
+		InputConstants.Key key = KeyMappingHelper.getBoundKeyOf(client.options.keyRepeatRecipeOrTrade);
+		if (key.getType() == InputConstants.Type.KEYBOARD && !key.equals(InputConstants.UNKNOWN)) {
+			screen.keyPressed(new KeyEvent(key.getValue(), 0, modifiers, false));
+		} else if (key.getType() == InputConstants.Type.MOUSE && !key.equals(InputConstants.UNKNOWN)) {
+			click(screen, key.getValue(), modifiers);
+		} else if (screen instanceof AbstractRecipeBookScreen<?> recipes) {
+			((RecipeBookScreenInvoker) recipes).couch_controls$tryRepeatLastRecipe(shift);
+		} else if (screen instanceof MerchantScreen merchant) {
+			((MerchantScreenInvoker) merchant).couch_controls$tryRepeatTrade();
+		}
 	}
 
 	/**

@@ -3,13 +3,14 @@
 	"id": "couch-controls-gametest",
 	"version": "1.0.0",
 	"name": "Couch Controls smoke test",
-	"description": "Loads the mod, joins a world, and checks that only its Pandorical classes name Pandorical.",
+	"description": "Loads the mod, joins a world, and checks that only its Pandorical classes name Pandorical; the full run repeats a trade from the pad.",
 	"license": "MIT",
 	"environment": "*",
 	"entrypoints": {
 		"fabric-client-gametest": [
 			"justfatlard.couch_controls.gametest.SmokeTest",
-			"justfatlard.couch_controls.gametest.PandoricalStaysBehindGuards"
+			"justfatlard.couch_controls.gametest.PandoricalStaysBehindGuards",
+			"justfatlard.couch_controls.gametest.RepeatTradeFromPad"
 		]
 	},
 	"depends": {
