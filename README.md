@@ -1,6 +1,6 @@
 # Couch Controls
 
-Native gamepad support for Minecraft Java: analog movement, stick camera, and menu navigation that steps between real slots and buttons instead of pushing a pointer at them. That menu snapping is what mapping a pad to keyboard and mouse with Steam Input cannot do.
+Native gamepad support for Minecraft Java: analog movement, stick camera, rumble, an on-screen keyboard, and menu navigation that steps between real slots and buttons instead of pushing a pointer at them. Since 26.4 vanilla can step between slots with the arrow keys, so a pad mapped to them with Steam Input gets that in vanilla's own screens; what such a mapping still cannot give is analog movement and look, rumble, typing without a keyboard, or the same stepping in other mods' screens, which this does.
 
 ## Layout
 
