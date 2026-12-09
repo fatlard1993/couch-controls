@@ -4,6 +4,9 @@
     "Client-side only. The server neither needs it nor knows about it."
   ],
   "versions": {
+    "1.2.10": [
+      "Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
+    ],
     "1.2.9": [
       "Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin.",
       "A game stopped while saving its settings or controller buttons no longer leaves the file torn and read back as defaults.",
