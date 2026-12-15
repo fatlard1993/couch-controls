@@ -5,6 +5,9 @@
     "Nothing to do with the server: install it on your own game and plug in a pad."
   ],
   "versions": {
+    "1.2.12": [
+      "Names the mods that do the same job as conflicts, so the loader says so at startup, and the readme says why."
+    ],
     "1.2.11": [
       "Repeat recipe/trade bound to a controller button repeats the recipe or trade in an open crafting, furnace or villager screen.",
       "The on-screen keyboard no longer opens over a text box the arrow keys reached, which takes no typing until Enter."
