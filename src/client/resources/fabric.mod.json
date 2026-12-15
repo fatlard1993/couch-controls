@@ -36,6 +36,7 @@
 		"pandorical": "*"
 	},
 	"conflicts": {
+		"midnightcontrols": "*",
 		"controlify": "*"
 	},
 	"custom": {
