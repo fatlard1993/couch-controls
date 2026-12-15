@@ -1,4 +1,5 @@
 {
+  "group": "On your screen",
   "overview": [
     "Native gamepad support for Minecraft Java: analog movement, stick camera, and menu navigation that steps between real slots and buttons instead of shoving a pointer at them.",
     "Nothing to do with the server: install it on your own game and plug in a pad."
