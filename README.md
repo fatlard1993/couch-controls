@@ -1,6 +1,6 @@
 # Couch Controls
 
-Native gamepad support for Minecraft Java: analog movement, stick camera, rumble, an on-screen keyboard, and menu navigation that steps between real slots and buttons instead of pushing a pointer at them. Since 26.4 vanilla can step between slots with the arrow keys, so a pad mapped to them with Steam Input gets that in vanilla's own screens; what such a mapping still cannot give is analog movement and look, rumble, typing without a keyboard, or the same stepping in other mods' screens, which this does.
+Native gamepad support for Minecraft Java: analog movement, stick camera, rumble, an on-screen keyboard, and menu navigation that steps between real slots and buttons instead of pushing a pointer at them.
 
 ## Layout
 
@@ -43,6 +43,10 @@ Buttons are named by position (South, East, West, North), so the layout is the s
 | Shoulders | Scroll (bundle contents, long lists) |
 
 The mouse works alongside the pad: whichever moved last has the pointer.
+
+## Why not Steam Input
+
+Since 26.4 vanilla can step between slots with the arrow keys, so a pad mapped to them with Steam Input gets that in vanilla's own screens; what such a mapping still cannot give is analog movement and look, rumble, typing without a keyboard, or the same stepping in other mods' screens, which this does.
 
 ## Changing the layout
 
@@ -110,22 +114,24 @@ The first pad found takes control at startup and keeps it while it is in use. On
 - **Text boxes that are not vanilla's.** The on-screen keyboard types into vanilla's text boxes and anything built on them; a mod that draws its own text entry, Pandorical's server-declared screens included, still needs a keyboard.
 - **Creative inventory tabs** are widgets and so are reachable, but the tab strip navigates awkwardly.
 
-## Pandorical
+## For server owners
+
+### Pandorical
 
 Optional. With Pandorical installed (any version this mod's manifest accepts), the pad also steps through Pandorical's screens, the d-pad reaches its action menus and keybind slots, and the settings appear on Couch Controls' page in its mod menu.
 
-## Installing
+### Installing
 
 Client-side only: put it in your client's `mods` folder. Servers do not need it and cannot tell it is there, so it works on any server, vanilla included, and in singleplayer.
 
-## Works with other mods
+### Works with other mods
 
 Controlify brings gamepad support too, so with it installed both would answer the same controller; its manifest lists it as a conflict, so the loader says so at startup.
 
-## Development
+### Development
 
 Installing and building are in [DEVELOPMENT.md](DEVELOPMENT.md).
 
-## License
+### License
 
 MIT, see [LICENSE](LICENSE).
