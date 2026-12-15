@@ -114,7 +114,7 @@ The first pad found takes control at startup and keeps it while it is in use. On
 - **Text boxes that are not vanilla's.** The on-screen keyboard types into vanilla's text boxes and anything built on them; a mod that draws its own text entry, Pandorical's server-declared screens included, still needs a keyboard.
 - **Creative inventory tabs** are widgets and so are reachable, but the tab strip navigates awkwardly.
 
-## For server owners
+## Setting it up
 
 ### Pandorical
 
