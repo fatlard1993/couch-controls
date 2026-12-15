@@ -39,6 +39,7 @@
 		"controlify": "*"
 	},
 	"custom": {
+		"suite": { "optional": true, "description": "Play with a game controller: movement, camera and menus, with rumble and an on-screen keyboard." },
 		"modmenu": {
 			"links": {
 				"modmenu.donate": "https://github.com/sponsors/fatlard1993"
