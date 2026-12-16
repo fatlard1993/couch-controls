@@ -8,6 +8,7 @@ import justfatlard.couch_controls.Driver;
 import justfatlard.couch_controls.input.Binds;
 import justfatlard.couch_controls.input.Gamepad;
 import justfatlard.couch_controls.input.PadBinds;
+import justfatlard.couch_controls.input.ScreenKeys;
 import justfatlard.couch_controls.mixin.MerchantScreenInvoker;
 import justfatlard.couch_controls.mixin.RecipeBookScreenInvoker;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
@@ -20,6 +21,7 @@ import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.gui.screens.inventory.MerchantScreen;
 import net.minecraft.client.gui.screens.options.controls.KeyBindsScreen;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.MouseButtonInfo;
@@ -130,8 +132,11 @@ public final class Navigator {
 		if (grace > 0f) grace -= frameSeconds;
 		else {
 			press(pad, screen);
-			if (pad.justPressed(PadBinds.slotOf(client.options.keyRepeatRecipeOrTrade))) {
-				repeatRecipeOrTrade(client, screen, pad.isDown(PadBinds.slotOf(client.options.keyShift)));
+			boolean shift = pad.isDown(PadBinds.slotOf(client.options.keyShift));
+			for (KeyMapping key : ScreenKeys.all(client.options)) {
+				if (!pad.justPressed(PadBinds.slotOf(key))) continue;
+				if (key == client.options.keyRepeatRecipeOrTrade) repeatRecipeOrTrade(client, screen, shift);
+				else sendScreenKey(client, screen, key, shift);
 			}
 		}
 
@@ -317,6 +322,21 @@ public final class Navigator {
 			((RecipeBookScreenInvoker) recipes).couch_controls$tryRepeatLastRecipe(shift);
 		} else if (screen instanceof MerchantScreen merchant) {
 			((MerchantScreenInvoker) merchant).couch_controls$tryRepeatTrade();
+		}
+	}
+
+	/**
+	 * Any other screen key, sent as the event its keyboard binding would have sent; with no
+	 * keyboard key there is nothing to send, since only the screen knows what the key means.
+	 */
+	private static void sendScreenKey(Minecraft client, Screen screen, KeyMapping mapping, boolean shift) {
+		if (screen instanceof KeyBindsScreen || screen.isInputCaptured()) return;
+		InputConstants.Key key = KeyMappingHelper.getBoundKeyOf(mapping);
+		int modifiers = shift ? SHIFT_MODIFIER : 0;
+		if (key.getType() == InputConstants.Type.KEYBOARD && !key.equals(InputConstants.UNKNOWN)) {
+			screen.keyPressed(new KeyEvent(key.getValue(), 0, modifiers, false));
+		} else if (key.getType() == InputConstants.Type.MOUSE && !key.equals(InputConstants.UNKNOWN)) {
+			click(screen, key.getValue(), modifiers);
 		}
 	}
 

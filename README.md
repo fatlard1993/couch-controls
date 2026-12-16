@@ -41,6 +41,7 @@ Buttons are named by position (South, East, West, North), so the layout is the s
 | East (B) | Close (whatever Escape would close) |
 | Start | Close |
 | Shoulders | Scroll (bundle contents, long lists) |
+| Right stick click | What the item under the pointer goes into, with Smart Recipe Book |
 
 The mouse works alongside the pad: whichever moved last has the pointer.
 
@@ -54,7 +55,7 @@ The world layout above is the default. **Options > Controls > Key Binds** has a 
 
 Click a row's controller button (with A, or the mouse) and press the control you want. **Start clears it**, the way Escape clears a key, and a click or a key press stops waiting without changing anything. Reset puts the row back to its defaults, pad and keyboard both, and Reset Keys does the same for every row. A control on two actions is marked the way a keyboard clash is, and both fire.
 
-*Repeat Recipe/Trade* (R on the keyboard) works from the pad too, in a crafting, furnace or villager screen: give it a control in the controller column, and hold the Sneak control with it for the shift form, a full stack. It has no pad control until given one.
+*Repeat Recipe/Trade* (R on the keyboard) works from the pad too, in a crafting, furnace or villager screen: give it a control in the controller column, and hold the Sneak control with it for the shift form, a full stack. It has no pad control until given one. Smart Recipe Book's *Show what an item is used in* is the same kind of key, on the right stick click by default; it shares that click with swapping hands, which only acts in the world, so the two are not marked as a clash.
 
 Hotbar stepping appears as two rows of its own under Inventory, *Previous Hotbar Slot* and *Next Hotbar Slot*, unbound on the keyboard until given a key.
 

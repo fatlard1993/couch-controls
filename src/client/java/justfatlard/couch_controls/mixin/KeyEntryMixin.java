@@ -5,6 +5,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import justfatlard.couch_controls.Driver;
 import justfatlard.couch_controls.input.PadBinds;
+import justfatlard.couch_controls.input.ScreenKeys;
 import justfatlard.couch_controls.ui.PadRebind;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
@@ -108,6 +109,8 @@ public abstract class KeyEntryMixin {
 		if (slot != PadBinds.NONE) {
 			for (KeyMapping other : Minecraft.getInstance().options.keyMappings) {
 				if (other == key || PadBinds.slotOf(other) != slot || !PadBinds.reachable(other)) continue;
+				// One acts in screens and the other in the world: they never fire in the same place
+				if (ScreenKeys.is(Minecraft.getInstance().options, key) != ScreenKeys.is(Minecraft.getInstance().options, other)) continue;
 				if (couch_controls$padCollision) others.append(", ");
 				couch_controls$padCollision = true;
 				others.append(Component.translatable(other.getName()));

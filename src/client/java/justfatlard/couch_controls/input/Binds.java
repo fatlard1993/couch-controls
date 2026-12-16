@@ -37,6 +37,8 @@ public final class Binds {
 		into.put(options.keyShift.getName(), SDLGamepad.SDL_GAMEPAD_BUTTON_LEFT_STICK);
 		into.put(options.keySwapOffhand.getName(), SDLGamepad.SDL_GAMEPAD_BUTTON_RIGHT_STICK);
 		into.put(options.keyPlayerList.getName(), SDLGamepad.SDL_GAMEPAD_BUTTON_BACK);
+		// Smart Recipe Book's Uses: a screen key, on the one face of the pad a menu leaves free
+		into.put("key.smart-recipe-book.uses", SDLGamepad.SDL_GAMEPAD_BUTTON_RIGHT_STICK);
 		if (CouchControls.PANDORICAL_LOADED) PandoricalKeybinds.defaults(into);
 	}
 
