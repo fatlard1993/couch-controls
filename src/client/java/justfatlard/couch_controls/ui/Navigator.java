@@ -104,6 +104,7 @@ public final class Navigator {
 		moved = false;
 		framesSinceWarp = Integer.MAX_VALUE;
 		holding = null;
+		InventoryGestures.reset();
 	}
 
 	public static void onFrame(Gamepad pad, Minecraft client, float frameSeconds) {
@@ -145,7 +146,7 @@ public final class Navigator {
 		if (moved) steeredOn = screen;
 		letGo(pad, screen);
 		if (grace > 0f) grace -= frameSeconds;
-		else {
+		else if (!InventoryGestures.onFrame(pad, client, screen)) {
 			press(pad, screen, steering);
 			boolean shift = pad.isDown(PadBinds.slotOf(client.options.keyShift));
 			for (KeyMapping key : ScreenKeys.all(client.options)) {
@@ -389,9 +390,13 @@ public final class Navigator {
 	 * keyboard key there is nothing to send, since only the screen knows what the key means.
 	 */
 	private static void sendScreenKey(Minecraft client, Screen screen, KeyMapping mapping, boolean shift) {
+		sendKey(client, screen, mapping, shift ? SHIFT_MODIFIER : 0);
+	}
+
+	/** A key mapping's bound key or button, sent to the screen at the pointer as that key or click. */
+	static void sendKey(Minecraft client, Screen screen, KeyMapping mapping, int modifiers) {
 		if (screen instanceof KeyBindsScreen || screen.isInputCaptured()) return;
 		InputConstants.Key key = KeyMappingHelper.getBoundKeyOf(mapping);
-		int modifiers = shift ? SHIFT_MODIFIER : 0;
 		if (key.getType() == InputConstants.Type.KEYBOARD && !key.equals(InputConstants.UNKNOWN)) {
 			screen.keyPressed(new KeyEvent(key.getValue(), 0, modifiers, false));
 		} else if (key.getType() == InputConstants.Type.MOUSE && !key.equals(InputConstants.UNKNOWN)) {
@@ -452,6 +457,11 @@ public final class Navigator {
 		if (holding == null || pad.isDown(Binds.CLICK)) return;
 		if (holding == screen) screen.mouseReleased(leftButton(0));
 		holding = null;
+	}
+
+	/** A mouse button at the pointer. */
+	static MouseButtonEvent mouse(int button, int modifiers) {
+		return new MouseButtonEvent(cursorX, cursorY, new MouseButtonInfo(button, modifiers));
 	}
 
 	private static MouseButtonEvent leftButton(int modifiers) {

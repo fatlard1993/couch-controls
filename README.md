@@ -44,6 +44,19 @@ Buttons are named by position (South, East, West, North), so the layout is the s
 | Shoulders | Scroll (bundle contents, long lists) |
 | Right stick click | What the item under the pointer goes into, with Smart Recipe Book |
 
+In an inventory or any other container, the left trigger held is a modifier for what a mouse and keyboard do beyond a click:
+
+| Control | Action |
+|---|---|
+| Left trigger + South (A), held | Hold the left button: move across slots with the stick or d-pad to spread the carried stack evenly over them, let go of A to put it down |
+| Left trigger + West (X), held | The same with the right button: one item in each slot crossed |
+| Left trigger + North (Y) | Pick block (a middle click): a full stack of the item, in creative |
+| Left trigger + East (B) | Drop one of the item under the pointer (Q) |
+| Left trigger + right trigger + East (B) | Drop the whole stack (Ctrl+Q) |
+| Left trigger + shoulders | Choose a hotbar slot, outlined in the screen's hotbar row, starting from the one in hand. Let go of the left trigger to swap it with the item under the pointer, as a number key does |
+
+These press the keys and buttons bound to Pick Block, Drop and the hotbar slots, so they follow any change made to those.
+
 The mouse works alongside the pad: whichever moved last has the pointer.
 
 ## Why not Steam Input

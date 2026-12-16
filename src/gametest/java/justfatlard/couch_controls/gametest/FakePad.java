@@ -112,4 +112,37 @@ final class FakePad {
 		field.setAccessible(true);
 		field.set(null, value);
 	}
+
+	/** A button down and kept down: one frame where it is new, then held with nothing new. */
+	void hold(int slot) {
+		down(slot, true);
+		frames(1);
+		settle();
+	}
+
+	/** A held button let go of: one frame where it is up, then nothing new. */
+	void release(int slot) {
+		down(slot, false);
+		frames(1);
+		settle();
+	}
+
+	/** Moves the pointer to {@code x, y} as a pad step does, the real mouse with it, and waits for it to land. */
+	void moveTo(double x, double y) {
+		pointAt(x, y);
+		context.runOnClient(client -> {
+			try {
+				setStatic("moved", true);
+			} catch (ReflectiveOperationException e) {
+				throw new AssertionError(e);
+			}
+		});
+		frames(1);
+		// The test harness keeps the OS pointer from the game, so the warp's landing is played in by hand.
+		double[] window = context.computeOnClient(client -> new double[] {
+			x * client.getWindow().getScreenWidth() / client.getWindow().getGuiScaledWidth(),
+			y * client.getWindow().getScreenHeight() / client.getWindow().getGuiScaledHeight()});
+		context.getInput().setCursorPos(window[0], window[1]);
+		frames(3);
+	}
 }
