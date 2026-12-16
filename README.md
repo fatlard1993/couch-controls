@@ -134,7 +134,7 @@ The first pad found takes control at startup and keeps it while it is in use. On
 
 ### Pandorical
 
-Optional. With Pandorical installed (any version this mod's manifest accepts), the pad also steps through Pandorical's screens, the d-pad reaches its action menus and keybind slots, and the settings appear on Couch Controls' page in its mod menu.
+Optional. With Pandorical installed (any version this mod's manifest accepts), the pad also steps through Pandorical's screens, the d-pad reaches its action menus and keybind slots, a key pressed from an action menu with A stays down for as long as A is held (sneak, say), and the settings appear on Couch Controls' page in its mod menu.
 
 On a Pandorical screen that is played rather than clicked, such as a lock pick's dial, the left stick and d-pad steer it and A pushes, in place of moving the pointer. On a canvas, the d-pad steps the pointer one cell at a time: A paints, held with the d-pad it paints a line, and X picks the colour under it.
 
