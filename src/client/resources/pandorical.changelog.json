@@ -5,6 +5,10 @@
     "Nothing to do with the server: install it on your own game and plug in a pad."
   ],
   "versions": {
+    "1.2.13": [
+      "The right stick click shows what an item goes into, in any screen, with Smart Recipe Book.",
+      "A lock pick or a screen steered with the movement keys is played with the stick and A, and a canvas is crossed a cell at a time with the d-pad."
+    ],
     "1.2.12": [
       "Names the mods that do the same job as conflicts, so the loader says so at startup, and the readme says why."
     ],
