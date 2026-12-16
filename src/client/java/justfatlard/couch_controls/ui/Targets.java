@@ -6,6 +6,7 @@ import net.minecraft.client.gui.components.AbstractSelectionList;
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.events.ContainerEventHandler;
+import net.minecraft.client.gui.components.tabs.TabNavigationBar;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.layouts.LayoutElement;
 import net.minecraft.client.Minecraft;
@@ -64,7 +65,20 @@ public final class Targets {
 		for (GuiEventListener child : screen.children()) {
 			if (child instanceof AbstractWidget widget && widget.isVisible() && widget.isActive()) {
 				if (child instanceof AbstractSelectionList<?> list && collectRows(list, into)) continue;
+				// A tab strip is one widget holding its tabs: as one target, A clicked whichever tab was in the middle.
+				if (child instanceof TabNavigationBar tabs) {
+					collectTabs(tabs, into);
+					continue;
+				}
 				into.add(NavTarget.ofBounds(widget.getX(), widget.getY(), widget.getWidth(), widget.getHeight()));
+			}
+		}
+	}
+
+	private static void collectTabs(TabNavigationBar tabs, List<NavTarget> into) {
+		for (GuiEventListener child : tabs.children()) {
+			if (child instanceof AbstractWidget tab && tab.isVisible() && tab.isActive()) {
+				into.add(NavTarget.ofBounds(tab.getX(), tab.getY(), tab.getWidth(), tab.getHeight()));
 			}
 		}
 	}

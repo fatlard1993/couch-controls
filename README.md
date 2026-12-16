@@ -33,7 +33,7 @@ Buttons are named by position (South, East, West, North), so the layout is the s
 
 | Control | Action |
 |---|---|
-| Left stick / D-pad | Step between slots and buttons |
+| Left stick / D-pad | Step between slots, buttons and tabs (each creative inventory tab is its own stop) |
 | Right stick | Move the pointer freely |
 | South (A) | Click (on a slider, takes hold of it without moving it) |
 | Left / right, on a slider | Move its value a notch at a time; hold to slide |
@@ -114,7 +114,6 @@ The first pad found takes control at startup and keeps it while it is in use. On
 ## Known gaps
 
 - **Text boxes that are not vanilla's.** The on-screen keyboard types into vanilla's text boxes and anything built on them, which includes Pandorical's server-declared screens from the release that gives their fields focus. A mod that draws its own text entry still needs a keyboard.
-- **Creative inventory tabs** are widgets and so are reachable, but the tab strip navigates awkwardly.
 
 ## Setting it up
 

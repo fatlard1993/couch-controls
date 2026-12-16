@@ -84,4 +84,32 @@ final class FakePad {
 			throw new AssertionError(e);
 		}
 	}
+
+	/**
+	 * Puts the navigator's pointer at {@code x, y} on the open screen, as though the pad had stepped
+	 * there: the screen counted as seated, and the mouse counted as not moved since.
+	 */
+	void pointAt(double x, double y) {
+		frames(1);
+		context.runOnClient(client -> {
+			try {
+				var window = client.getWindow();
+				double mouseX = client.mouseHandler.getScaledXPos(window) * window.getScreenWidth() / window.getGuiScaledWidth();
+				double mouseY = client.mouseHandler.getScaledYPos(window) * window.getScreenHeight() / window.getGuiScaledHeight();
+				setStatic("cursorX", x);
+				setStatic("cursorY", y);
+				setStatic("warpedX", mouseX);
+				setStatic("warpedY", mouseY);
+				setStatic("seatedOn", client.gui.screen());
+			} catch (ReflectiveOperationException e) {
+				throw new AssertionError(e);
+			}
+		});
+	}
+
+	private static void setStatic(String name, Object value) throws ReflectiveOperationException {
+		Field field = Navigator.class.getDeclaredField(name);
+		field.setAccessible(true);
+		field.set(null, value);
+	}
 }
