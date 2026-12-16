@@ -3,6 +3,7 @@ package justfatlard.couch_controls.gametest;
 import java.lang.reflect.Field;
 import justfatlard.couch_controls.input.Gamepad;
 import justfatlard.couch_controls.ui.Navigator;
+import justfatlard.couch_controls.ui.ScreenKeyboard;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 
 /**
@@ -27,7 +28,10 @@ final class FakePad {
 
 	void frames(int count) {
 		for (int i = 0; i < count; i++) {
-			context.runOnClient(client -> Navigator.onFrame(pad, client, 0.05f));
+			// As the driver does: the keyboard, when it is open, takes the frame first.
+			context.runOnClient(client -> {
+				if (!ScreenKeyboard.onFrame(pad, client, 0.05f)) Navigator.onFrame(pad, client, 0.05f);
+			});
 			context.waitTicks(1);
 		}
 	}

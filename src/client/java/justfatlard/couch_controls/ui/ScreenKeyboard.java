@@ -37,7 +37,7 @@ import java.util.WeakHashMap;
 public final class ScreenKeyboard {
 	private ScreenKeyboard() {}
 
-	private enum Action { CHAR, SHIFT, PAGE, SPACE, DELETE, ENTER }
+	private enum Action { CHAR, SHIFT, PAGE, SPACE, DELETE, ENTER, TAB, UP, DOWN }
 
 	/** {@code x} and {@code width} in key units; a row is ten units wide. */
 	private record Key(String label, Action action, int x, int width) {
@@ -77,11 +77,19 @@ public final class ScreenKeyboard {
 		return List.of(row);
 	}
 
+	/**
+	 * Tab completes a command and Up and Down pick among its suggestions, or walk back through
+	 * what was sent before when there are none. Space gave up two units for them: the pad has a
+	 * button for it too.
+	 */
 	private static List<Key> bottom(String pageLabel) {
 		return List.of(
 			new Key(pageLabel, Action.PAGE, 0, 2),
-			new Key("Space", Action.SPACE, 2, 4),
-			new Key("Delete", Action.DELETE, 6, 2),
+			new Key("Tab", Action.TAB, 2, 1),
+			new Key("Space", Action.SPACE, 3, 2),
+			new Key("\u2191", Action.UP, 5, 1),
+			new Key("\u2193", Action.DOWN, 6, 1),
+			new Key("Del", Action.DELETE, 7, 1),
 			new Key("Enter", Action.ENTER, 8, 2));
 	}
 
@@ -192,6 +200,9 @@ public final class ScreenKeyboard {
 			case SPACE -> type(screen, " ");
 			case DELETE -> key(screen, InputConstants.KEY_BACKSPACE, SDLKeycode.SDLK_BACKSPACE);
 			case ENTER -> key(screen, InputConstants.KEY_RETURN, SDLKeycode.SDLK_RETURN);
+			case TAB -> key(screen, InputConstants.KEY_TAB, SDLKeycode.SDLK_TAB);
+			case UP -> key(screen, InputConstants.KEY_UP, SDLKeycode.SDLK_UP);
+			case DOWN -> key(screen, InputConstants.KEY_DOWN, SDLKeycode.SDLK_DOWN);
 		}
 	}
 
