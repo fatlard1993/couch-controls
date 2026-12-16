@@ -27,4 +27,26 @@ final class PandoricalTargets {
 			into.add(new NavTarget(region.centerX(), region.centerY()));
 		}
 	}
+
+	private static final boolean CELLS = cellsLinked();
+
+	/** Whether the installed Pandorical's regions say their cells; an older one's have none to say. */
+	private static boolean cellsLinked() {
+		try {
+			new NavigableScreen.NavRegion("", 0, 0, 0, 0).cell();
+			return true;
+		} catch (LinkageError older) {
+			return false;
+		}
+	}
+
+	/** The grids on the screen to step across a cell at a time, as {x, y, width, height, cell}. */
+	static List<int[]> grids(Screen screen) {
+		if (!CELLS || !(screen instanceof NavigableScreen navigable)) return List.of();
+		List<int[]> grids = new java.util.ArrayList<>();
+		for (NavigableScreen.NavRegion region : navigable.navRegions()) {
+			if (region.cell() > 0) grids.add(new int[] {region.x(), region.y(), region.width(), region.height(), region.cell()});
+		}
+		return grids;
+	}
 }

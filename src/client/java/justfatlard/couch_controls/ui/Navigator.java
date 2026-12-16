@@ -104,6 +104,17 @@ public final class Navigator {
 
 	public static void onFrame(Gamepad pad, Minecraft client, float frameSeconds) {
 		Screen screen = client.gui.screen();
+		boolean steering = screen != null && HELD_INPUT && PandoricalHeld.wanted();
+		if (steering) {
+			float reach = STEP_THRESHOLD;
+			PandoricalHeld.feed(pad.isDown(Binds.NAV_UP) || pad.leftY() <= -reach, pad.isDown(Binds.NAV_DOWN) || pad.leftY() >= reach,
+				pad.isDown(Binds.NAV_LEFT) || pad.leftX() <= -reach, pad.isDown(Binds.NAV_RIGHT) || pad.leftX() >= reach,
+				pad.isDown(Binds.CLICK));
+			fedHeld = true;
+		} else if (fedHeld) {
+			PandoricalHeld.letGo();
+			fedHeld = false;
+		}
 		if (screen == null) return;
 
 		List<NavTarget> targets = Targets.collect(screen);
@@ -126,12 +137,12 @@ public final class Navigator {
 		}
 
 		moveFreely(pad, client, frameSeconds);
-		step(pad, client, screen, targets, frameSeconds);
+		if (!steering) step(pad, client, screen, targets, frameSeconds);
 		if (moved) steeredOn = screen;
 		letGo(pad, screen);
 		if (grace > 0f) grace -= frameSeconds;
 		else {
-			press(pad, screen);
+			press(pad, screen, steering);
 			boolean shift = pad.isDown(PadBinds.slotOf(client.options.keyShift));
 			for (KeyMapping key : ScreenKeys.all(client.options)) {
 				if (!pad.justPressed(PadBinds.slotOf(key))) continue;
@@ -241,6 +252,20 @@ public final class Navigator {
 			return;
 		}
 
+		// On a grid, such as a canvas, a step is one cell, until it would step off the edge.
+		if (CouchControls.PANDORICAL_LOADED) {
+			for (int[] grid : PandoricalTargets.grids(screen)) {
+				if (!inside(grid, cursorX, cursorY)) continue;
+				double nextX = cursorX + dx * grid[4];
+				double nextY = cursorY + dy * grid[4];
+				if (!inside(grid, nextX, nextY)) break;
+				cursorX = nextX;
+				cursorY = nextY;
+				moved = true;
+				return;
+			}
+		}
+
 		NavTarget next = pick(targets, dx, dy);
 		if (next != null) {
 			cursorX = next.centerX();
@@ -274,8 +299,9 @@ public final class Navigator {
 		return best;
 	}
 
-	private static void press(Gamepad pad, Screen screen) {
-		if (pad.justPressed(Binds.CLICK)) {
+	/** A screen being steered takes confirm as a hold through HeldInput, not as a click. */
+	private static void press(Gamepad pad, Screen screen, boolean steering) {
+		if (!steering && pad.justPressed(Binds.CLICK)) {
 			if (holdsClicks(screen)) {
 				screen.mouseClicked(leftButton(0), false);
 				holding = screen;
@@ -355,6 +381,14 @@ public final class Navigator {
 		var widget = ((justfatlard.couch_controls.mixin.AbstractContainerScreenAccessor) container).couch_controls$getHoveredSlot();
 		return widget != null && widget.slot().hasItem();
 	}
+
+	private static boolean inside(int[] grid, double x, double y) {
+		return x >= grid[0] && x < grid[0] + grid[2] && y >= grid[1] && y < grid[1] + grid[3];
+	}
+
+	private static final boolean HELD_INPUT = CouchControls.PANDORICAL_LOADED && PandoricalHeld.linked();
+	/** Whether the pad's hold was last fed to HeldInput, so it is let go of once when that stops. */
+	private static boolean fedHeld;
 
 	private static final boolean NAVIGATION_SCROLL =
 		CouchControls.PANDORICAL_LOADED && PandoricalScroll.linked();

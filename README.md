@@ -112,7 +112,7 @@ The first pad found takes control at startup and keeps it while it is in use. On
 
 ## Known gaps
 
-- **Text boxes that are not vanilla's.** The on-screen keyboard types into vanilla's text boxes and anything built on them; a mod that draws its own text entry, Pandorical's server-declared screens included, still needs a keyboard.
+- **Text boxes that are not vanilla's.** The on-screen keyboard types into vanilla's text boxes and anything built on them, which includes Pandorical's server-declared screens from the release that gives their fields focus. A mod that draws its own text entry still needs a keyboard.
 - **Creative inventory tabs** are widgets and so are reachable, but the tab strip navigates awkwardly.
 
 ## Setting it up
@@ -120,6 +120,8 @@ The first pad found takes control at startup and keeps it while it is in use. On
 ### Pandorical
 
 Optional. With Pandorical installed (any version this mod's manifest accepts), the pad also steps through Pandorical's screens, the d-pad reaches its action menus and keybind slots, and the settings appear on Couch Controls' page in its mod menu.
+
+On a Pandorical screen that is played rather than clicked, such as a lock pick's dial, the left stick and d-pad steer it and A pushes, in place of moving the pointer. On a canvas, the d-pad steps the pointer one cell at a time: A paints, held with the d-pad it paints a line, and X picks the colour under it.
 
 ### Installing
 
