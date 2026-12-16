@@ -9,6 +9,7 @@ import net.minecraft.client.gui.components.events.ContainerEventHandler;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.layouts.LayoutElement;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.ComponentPath;
 import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -72,8 +73,7 @@ public final class Targets {
 	 * The buttons in a list's rows, such as the key binds screen's, in place of the list itself;
 	 * false when its rows hold none, and the list stands as one target. Only whole rows count:
 	 * a row's widgets are placed when it is drawn, so one scrolled out of view still reports
-	 * where it last was. Sliders are left to the free pointer, since a click lands the value
-	 * wherever the pointer is.
+	 * where it last was.
 	 */
 	private static boolean collectRows(AbstractSelectionList<?> list, List<NavTarget> into) {
 		boolean found = false;
@@ -83,13 +83,60 @@ public final class Targets {
 			if (place.getY() < list.getY() || place.getY() + place.getHeight() > list.getBottom()) continue;
 
 			for (GuiEventListener child : container.children()) {
-				if (child instanceof AbstractWidget widget && widget.isVisible() && widget.isActive()
-						&& !(widget instanceof AbstractSliderButton)) {
+				if (child instanceof AbstractWidget widget && widget.isVisible() && widget.isActive()) {
 					into.add(NavTarget.ofBounds(widget.getX(), widget.getY(), widget.getWidth(), widget.getHeight()));
 					found = true;
 				}
 			}
 		}
 		return found;
+	}
+
+	/**
+	 * The slider under {@code x, y}, however deep: a screen's own, or one in a list's row in view.
+	 * Read by bounds rather than {@code isMouseOver}, which answers only after the mouse moved last.
+	 */
+	public static AbstractSliderButton sliderAt(Screen screen, double x, double y) {
+		return sliderIn(screen.children(), x, y);
+	}
+
+	private static AbstractSliderButton sliderIn(List<? extends GuiEventListener> children, double x, double y) {
+		for (GuiEventListener child : children) {
+			if (child instanceof AbstractSliderButton slider) {
+				if (slider.isVisible() && slider.isActive() && x >= slider.getX() && x < slider.getRight()
+						&& y >= slider.getY() && y < slider.getBottom()) return slider;
+			} else if (child instanceof AbstractSelectionList<?> list) {
+				for (Object row : list.children()) {
+					if (!(row instanceof ContainerEventHandler container) || !(row instanceof LayoutElement place)) continue;
+					if (place.getY() < list.getY() || place.getY() + place.getHeight() > list.getBottom()) continue;
+					AbstractSliderButton found = sliderIn(container.children(), x, y);
+					if (found != null) return found;
+				}
+			} else if (child instanceof ContainerEventHandler container) {
+				AbstractSliderButton found = sliderIn(container.children(), x, y);
+				if (found != null) return found;
+			}
+		}
+		return null;
+	}
+
+	/** Moves the screen's focus onto {@code target}, through whatever holds it; false if the screen does not hold it. */
+	public static boolean focus(Screen screen, GuiEventListener target) {
+		ComponentPath path = pathTo(screen, target);
+		if (path == null) return false;
+		screen.clearFocus();
+		path.applyFocus(true);
+		return true;
+	}
+
+	private static ComponentPath pathTo(ContainerEventHandler parent, GuiEventListener target) {
+		for (GuiEventListener child : parent.children()) {
+			if (child == target) return ComponentPath.path(parent, ComponentPath.leaf(target));
+			if (child instanceof ContainerEventHandler container) {
+				ComponentPath inner = pathTo(container, target);
+				if (inner != null) return ComponentPath.path(parent, inner);
+			}
+		}
+		return null;
 	}
 }

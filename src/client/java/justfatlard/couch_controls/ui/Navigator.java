@@ -13,6 +13,7 @@ import justfatlard.couch_controls.mixin.MerchantScreenInvoker;
 import justfatlard.couch_controls.mixin.RecipeBookScreenInvoker;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -25,6 +26,7 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.MouseButtonInfo;
+import org.lwjgl.sdl.SDLKeycode;
 import org.lwjgl.sdl.SDLMouse;
 
 import java.util.List;
@@ -43,6 +45,8 @@ public final class Navigator {
 	/** Held-direction repeat, tuned like a key: one step, a pause, then a run. */
 	private static final float REPEAT_DELAY_SECONDS = 0.35f;
 	private static final float REPEAT_INTERVAL_SECONDS = 0.11f;
+	/** Faster on a slider, where a held direction is a slide, not a walk past things. */
+	private static final float SLIDER_REPEAT_INTERVAL_SECONDS = 0.04f;
 
 	/** At full push and 100% pointer speed. */
 	private static final float FREE_CURSOR_PIXELS_PER_SECOND = 500f;
@@ -243,12 +247,21 @@ public final class Navigator {
 		}
 
 		// The cooldown is zero for the first step and for the run alike; the flag tells them apart.
-		repeatCooldown = repeating ? REPEAT_INTERVAL_SECONDS : REPEAT_DELAY_SECONDS;
+		boolean run = repeating;
+		repeatCooldown = run ? REPEAT_INTERVAL_SECONDS : REPEAT_DELAY_SECONDS;
 		repeating = true;
 
 		// The seating push is spent on seating: a seat-and-step lands one past the slot shown.
 		if (seatedOn != screen) {
 			seat(client, screen, targets);
+			return;
+		}
+
+		// Sideways on a slider moves its value, by the arrow keys it takes, rather than leaving it.
+		AbstractSliderButton slider = dy == 0 ? Targets.sliderAt(screen, cursorX, cursorY) : null;
+		if (slider != null) {
+			nudge(screen, slider, dx);
+			if (run) repeatCooldown = SLIDER_REPEAT_INTERVAL_SECONDS;
 			return;
 		}
 
@@ -299,9 +312,29 @@ public final class Navigator {
 		return best;
 	}
 
+	/**
+	 * An arrow key to a slider, which takes them once it is focused and changing: a slider the
+	 * arrow keys reached is focused but not changing until Enter, so Enter goes first if the
+	 * arrow did nothing.
+	 */
+	private static void nudge(Screen screen, AbstractSliderButton slider, int dx) {
+		if (!slider.isFocused()) Targets.focus(screen, slider);
+		KeyEvent arrow = dx < 0
+			? new KeyEvent(InputConstants.KEY_LEFT, SDLKeycode.SDLK_LEFT, 0, false)
+			: new KeyEvent(InputConstants.KEY_RIGHT, SDLKeycode.SDLK_RIGHT, 0, false);
+		if (slider.keyPressed(arrow)) return;
+		slider.keyPressed(new KeyEvent(InputConstants.KEY_RETURN, SDLKeycode.SDLK_RETURN, 0, false));
+		slider.keyPressed(arrow);
+	}
+
 	/** A screen being steered takes confirm as a hold through HeldInput, not as a click. */
 	private static void press(Gamepad pad, Screen screen, boolean steering) {
-		if (!steering && pad.justPressed(Binds.CLICK)) {
+		AbstractSliderButton slider = pad.justPressed(Binds.CLICK) ? Targets.sliderAt(screen, cursorX, cursorY) : null;
+		if (!steering && slider != null) {
+			// A click lands the value wherever the pointer is, which is the slider's middle: confirm
+			// only takes hold of it, for the stick to move.
+			if (!slider.isFocused()) Targets.focus(screen, slider);
+		} else if (!steering && pad.justPressed(Binds.CLICK)) {
 			if (holdsClicks(screen)) {
 				screen.mouseClicked(leftButton(0), false);
 				holding = screen;

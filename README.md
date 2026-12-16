@@ -35,7 +35,8 @@ Buttons are named by position (South, East, West, North), so the layout is the s
 |---|---|
 | Left stick / D-pad | Step between slots and buttons |
 | Right stick | Move the pointer freely |
-| South (A) | Click |
+| South (A) | Click (on a slider, takes hold of it without moving it) |
+| Left / right, on a slider | Move its value a notch at a time; hold to slide |
 | West (X) | Right click |
 | North (Y) | Shift-click (quick move); closes your own inventory |
 | East (B) | Close (whatever Escape would close) |

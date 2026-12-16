@@ -12,7 +12,8 @@
 			"justfatlard.couch_controls.gametest.PandoricalStaysBehindGuards",
 			"justfatlard.couch_controls.gametest.RepeatTradeFromPad",
 			"justfatlard.couch_controls.gametest.KeyboardWaitsForEditMode",
-			"justfatlard.couch_controls.gametest.PadPlaysPandoricalScreens"
+			"justfatlard.couch_controls.gametest.PadPlaysPandoricalScreens",
+			"justfatlard.couch_controls.gametest.SliderTakesArrows"
 		]
 	},
 	"depends": {
