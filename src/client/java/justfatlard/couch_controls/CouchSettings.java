@@ -22,7 +22,9 @@ public final class CouchSettings {
 
 	public enum Toggle {
 		RUMBLE("rumble", true),
-		INVERT_LOOK("invert_look", false);
+		INVERT_LOOK("invert_look", false),
+		/** Whether Toggle Sneak was offered, once, the first time the pad played; not on the settings page. */
+		SNEAK_ASKED("asked_toggle_sneak", false);
 
 		public final String key;
 		public final boolean fallback;

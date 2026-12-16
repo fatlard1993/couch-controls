@@ -3,5 +3,9 @@
 	"key.couch-controls.hotbar_next": "Next Hotbar Slot",
 	"couch-controls.controls.pad_narration": "%s on the controller: %s",
 	"couch-controls.controls.listening": "Press a controller button for this. Start clears it.",
-	"couch-controls.controls.keyboard_only": "The game reads this one straight from the keyboard, where a controller cannot reach it."
+	"couch-controls.controls.keyboard_only": "The game reads this one straight from the keyboard, where a controller cannot reach it.",
+	"couch-controls.sneak_toggle.title": "Sneak with a click?",
+	"couch-controls.sneak_toggle.message": "Sneak is a click of the left stick, held down for as long as you sneak. Set the game's Sneak to Toggle instead, so one click starts sneaking and the next stops it? Options > Controls changes it back.",
+	"couch-controls.sneak_toggle.yes": "Toggle",
+	"couch-controls.sneak_toggle.no": "Keep holding"
 }

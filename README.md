@@ -20,7 +20,7 @@ Buttons are named by position (South, East, West, North), so the layout is the s
 | Shoulders | Previous / next hotbar slot |
 | Left stick all the way forward | Sprint (latches until the stick recentres; not in water, where pushing forward wades rather than dives) |
 | Left stick flicked forward twice, in water | Swim fast: full forward, back toward centre, full forward again within 350 ms. Ends as a vanilla swim does |
-| Left stick click | Sneak (a press toggles it when the Sneak option is set to Toggle) |
+| Left stick click | Sneak (a press toggles it when the Sneak option is set to Toggle, which the pad offers to set the first time it plays) |
 | East (B) | Chat, with the pointer on the newest link: A clicks it, so a teleport or trade request is B then A |
 | Right stick click | Swap hands |
 | Start | Pause menu (press again to close) |
@@ -104,6 +104,8 @@ On Couch Controls' page in Pandorical's mod menu, and in `config/couch-controls/
 | Right stick deadzone | `right_deadzone` | 18% of the stick's travel | 4-40% |
 | Rumble | `rumble` | on | |
 | Rumble strength | `rumble_strength` | 100% | 10-100% |
+
+The first time the pad plays in a world, it asks once whether to set the game's Sneak to Toggle, since a held stick click is hard to keep down for a long sneak or a climb up a lead line. The answer is the game's own option, changed back under Options > Controls; `asked_toggle_sneak` in the file records that it asked, and setting it to `false` asks again.
 
 The deadzones are radial and the stick past them is rescaled, so full push is still full speed. Raise one for a worn stick that drifts; lower it on a new one for finer aim.
 

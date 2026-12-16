@@ -15,7 +15,8 @@
 			"justfatlard.couch_controls.gametest.PadPlaysPandoricalScreens",
 			"justfatlard.couch_controls.gametest.SliderTakesArrows",
 			"justfatlard.couch_controls.gametest.KeyboardCompletesAndRecalls",
-			"justfatlard.couch_controls.gametest.TabsAreTargets"
+			"justfatlard.couch_controls.gametest.TabsAreTargets",
+			"justfatlard.couch_controls.gametest.OffersToggleSneak"
 		]
 	},
 	"depends": {
