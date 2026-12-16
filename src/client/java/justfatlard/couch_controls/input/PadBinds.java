@@ -1,6 +1,7 @@
 package justfatlard.couch_controls.input;
 
 import justfatlard.couch_controls.CouchControls;
+import justfatlard.couch_controls.play.PandoricalKeybinds;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -16,6 +17,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.TreeMap;
 
@@ -39,6 +41,8 @@ public final class PadBinds {
 	private static final Set<String> KEYBOARD_ONLY = Set.of("key.screenshot", "key.fullscreen", "key.friends");
 
 	private static Map<String, Integer> defaults;
+	/** What {@link #defaults} was built from that can change while the game runs: the server's claimed keybind slots. */
+	private static Object defaultsFrom;
 	private static final Map<String, Integer> changed = new HashMap<>();
 	private static int revision;
 
@@ -48,6 +52,18 @@ public final class PadBinds {
 			Binds.worldDefaults(Minecraft.getInstance().options, defaults);
 		}
 		return defaults;
+	}
+
+	/**
+	 * Once a frame. The d-pad's defaults follow the keybind slots the server has claimed, which
+	 * arrive on every join, so they are rebuilt when those change rather than kept from startup.
+	 */
+	public static void refreshDefaults() {
+		Object from = CouchControls.PANDORICAL_LOADED ? PandoricalKeybinds.claimed() : null;
+		if (Objects.equals(from, defaultsFrom)) return;
+		defaultsFrom = from;
+		defaults = null;
+		revision++;
 	}
 
 	public static int slotOf(KeyMapping mapping) {

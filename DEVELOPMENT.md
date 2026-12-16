@@ -60,8 +60,11 @@ mechanism drives vanilla slots, vanilla widgets and Pandorical components alike.
 covered.
 
 Keybinds: suite mods declare keys through Pandorical's pooled slots, which are ordinary `KeyMapping`s.
-By default the d-pad drives pool indices 0-2 (down, left, right; index 2 is the notice tray, pre-bound
-to N) and up opens the action menus (`PandoricalKeybinds`). The press travels to the server down
+By default down and left drive the first two pool slots the server has claimed
+(`KeybindManager.claimedSlots()`, slots 0 and 1 before any claim or on a Pandorical too old to say),
+right the notice tray's slot 2, pre-bound to N, and up opens the action menus (`PandoricalKeybinds`).
+Claims arrive on every join, so `PadBinds.refreshDefaults()` rebuilds the defaults each frame they
+change rather than keeping the startup ones. The press travels to the server down
 Pandorical's existing path.
 
 The integration is compiled against the real interface, not reflection, so drift between the two trees

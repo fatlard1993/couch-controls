@@ -69,6 +69,7 @@ public final class Driver {
 		lastFrameMs = now;
 
 		GAMEPAD.poll(now);
+		PadBinds.refreshDefaults();
 
 		if (!GAMEPAD.isConnected()) {
 			if (wasConnected) {

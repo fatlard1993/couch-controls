@@ -25,7 +25,7 @@ Buttons are named by position (South, East, West, North), so the layout is the s
 | Right stick click | Swap hands |
 | Start | Pause menu (press again to close) |
 | Back | Player list |
-| D-pad | With Pandorical: up opens the action menus, down and left are pooled keybind slots 1 and 2, right is slot 3 (the notice tray). Without it, nothing |
+| D-pad | With Pandorical: up opens the action menus, down and left are the first two keys the server's mods have given you, right is the notice tray. Without it, nothing |
 
 **Reeling a fish** (Minedew Fishing's fight, played by repeated right-clicks): while a bobber is out, a tap of the left trigger is one click and a hold clicks on its own, two a second at the lightest squeeze up to eight fully pulled. Pull harder to rise, ease off to sink.
 
