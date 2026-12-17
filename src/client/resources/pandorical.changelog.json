@@ -5,6 +5,15 @@
     "Nothing to do with the server: install it on your own game and plug in a pad."
   ],
   "versions": {
+    "1.2.14": [
+      "A slider is moved a notch at a time with the d-pad or stick, and A no longer jumps it to the middle.",
+      "The on-screen keyboard has Tab and up and down keys, for completing a command, picking a suggestion and bringing back what you sent.",
+      "Each creative inventory tab is its own stop for the d-pad, so A opens the tab it is on rather than the middle one.",
+      "The first time the controller plays, it offers to set Sneak to Toggle, so sneaking is a click on and a click off rather than a held stick.",
+      "In an inventory the left trigger held is a modifier: with A or X held it drags a stack across slots, with Y it picks a full stack in creative, with B it drops one (and with the right trigger too, the stack), and with the shoulders it chooses a hotbar slot to swap with the item under the pointer.",
+      "The d-pad's down and left press the keys this server's mods have claimed, whichever slots they are on, with right kept on the notice tray.",
+      "A key pressed from an action menu with A stays down while A is held, so sneak or another held key can be held from a menu."
+    ],
     "1.2.13": [
       "The right stick click shows what an item goes into, in any screen, with Smart Recipe Book.",
       "A lock pick or a screen steered with the movement keys is played with the stick and A, and a canvas is crossed a cell at a time with the d-pad."
