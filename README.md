@@ -4,6 +4,8 @@
 
 Native gamepad support for Minecraft Java: analog movement, stick camera, rumble, an on-screen keyboard, and menu navigation that steps between real slots and buttons instead of pushing a pointer at them.
 
+![A sign being written from the pad: the on-screen keyboard open under it with one key picked out, and the pad's buttons for typing, deleting and moving listed below the keys](screenshots/sign-keyboard.jpg)
+
 ## Layout
 
 Buttons are named by position (South, East, West, North), so the layout is the same on an Xbox pad, a PlayStation pad and an 8BitDo. The letters in brackets are Xbox's.
