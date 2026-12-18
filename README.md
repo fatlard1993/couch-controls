@@ -29,7 +29,7 @@ Buttons are named by position (South, East, West, North), so the layout is the s
 | Back | Player list |
 | D-pad | With Pandorical: up opens the action menus, down and left are the first two keys the server's mods have given you, right is the notice tray. Without it, nothing |
 
-**Reeling a fish** (Minedew Fishing's fight, played by repeated right-clicks): while a bobber is out, a tap of the left trigger is one click and a hold clicks on its own, two a second at the lightest squeeze up to eight fully pulled. Pull harder to rise, ease off to sink.
+**Reeling a fish** ([Minedew Fishing](https://github.com/fatlard1993/minedew-fishing)'s fight, played by repeated right-clicks): while a bobber is out, a tap of the left trigger is one click and a hold clicks on its own, two a second at the lightest squeeze up to eight fully pulled. Pull harder to rise, ease off to sink.
 
 ### In menus
 
@@ -44,7 +44,7 @@ Buttons are named by position (South, East, West, North), so the layout is the s
 | East (B) | Close (whatever Escape would close) |
 | Start | Close |
 | Shoulders | Scroll (bundle contents, long lists) |
-| Right stick click | What the item under the pointer goes into, with Smart Recipe Book |
+| Right stick click | What the item under the pointer goes into, with [Smart Recipe Book](https://github.com/fatlard1993/smart-recipe-book) |
 
 In an inventory or any other container, the left trigger held is a modifier for what a mouse and keyboard do beyond a click:
 
@@ -136,19 +136,17 @@ The first pad found takes control at startup and keeps it while it is in use. On
 
 ### Pandorical
 
-Optional. With Pandorical installed (any version this mod's manifest accepts), the pad also steps through Pandorical's screens, the d-pad reaches its action menus and keybind slots, a key pressed from an action menu with A stays down for as long as A is held (sneak, say), and the settings appear on Couch Controls' page in its mod menu.
+Optional. With [Pandorical](https://github.com/fatlard1993/pandorical) installed (any version this mod's manifest accepts), the pad also steps through Pandorical's screens, the d-pad reaches its action menus and keybind slots, a key pressed from an action menu with A stays down for as long as A is held (sneak, say), and the settings appear on Couch Controls' page in its mod menu.
 
 On a Pandorical screen that is played rather than clicked, such as a lock pick's dial, the left stick and d-pad steer it and A pushes, in place of moving the pointer. On a canvas, the d-pad steps the pointer one cell at a time: A paints, held with the d-pad it paints a line, and X picks the colour under it.
 
 ### Installing
 
-Client-side only: put it in your client's `mods` folder. Servers do not need it and cannot tell it is there, so it works on any server, vanilla included, and in singleplayer.
+Client-side only: put it in your client's `mods` folder, beside [Fabric API](https://modrinth.com/mod/fabric-api). Servers do not need it and cannot tell it is there, so it works on any server, vanilla included, and in singleplayer.
 
 ### Works with other mods
 
-Controlify brings gamepad support too, so with it installed both would answer the same controller; its manifest lists it as a conflict, so the loader says so at startup.
-
-MidnightControls plays with a controller too. Each is listed as a conflict in this mod's manifest, so the loader says so at startup.
+Controlify and MidnightControls bring gamepad support too, so with either installed two mods would answer the same controller. Each is listed as a conflict in this mod's manifest, so the loader says so at startup.
 
 ### Development
 
