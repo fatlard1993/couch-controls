@@ -1,5 +1,7 @@
 # Couch Controls
 
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/couch-controls"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+
 Native gamepad support for Minecraft Java: analog movement, stick camera, rumble, an on-screen keyboard, and menu navigation that steps between real slots and buttons instead of pushing a pointer at them.
 
 ## Layout
