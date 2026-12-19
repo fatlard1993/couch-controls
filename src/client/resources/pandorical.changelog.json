@@ -5,6 +5,9 @@
     "Nothing to do with the server: install it on your own game and plug in a pad."
   ],
   "versions": {
+    "1.2.15": [
+      "The readme shows the mod at work in pictures that each earn their place, cropped to their subject and no heavier than a readme needs."
+    ],
     "1.2.14": [
       "A slider is moved a notch at a time with the d-pad or stick, and A no longer jumps it to the middle.",
       "The on-screen keyboard has Tab and up and down keys, for completing a command, picking a suggestion and bringing back what you sent.",
